@@ -1,5 +1,5 @@
 if HAVE_GTEST
-TESTS = header_hygiene_test vertex_types_test math_test tools_test game_logic_test camera_test geometry_test \
+TESTS = header_hygiene_test surface_provider_test vertex_types_test math_test tools_test game_logic_test camera_test geometry_test \
 		operating_system_test logging_test logger_helpers_test \
 		tutorial_base_helpers_test tutorial_base_fault_injection_test \
 		tutorial_base_fault_injection_swapchain_test \
@@ -30,6 +30,17 @@ header_hygiene_test_CPPFLAGS = -Werror -Wall -pedantic \
 		$(VULKAN_CFLAGS)
 header_hygiene_test_LDADD = $(GTEST_LIBS)
 header_hygiene_test_LDFLAGS = -pthread
+
+# TutorialBase's SurfaceProvider seam, against a fake window system (see
+# SurfaceProviderTest.cpp).
+surface_provider_test_SOURCES = ./SurfaceProviderTest.cpp
+surface_provider_test_CPPFLAGS = -Werror -Wall -pedantic \
+		-I$(abs_top_srcdir)/include $(GTEST_CFLAGS) $(GLM_CFLAGS) \
+		$(VULKAN_CFLAGS) $(X11_CFLAGS)
+surface_provider_test_LDADD = $(GTEST_LIBS) \
+		$(abs_top_builddir)/lib/libvulkan_graphix.la \
+		$(VULKAN_LIBS) $(X11_LIBS)
+surface_provider_test_LDFLAGS = -pthread
 
 vertex_types_test_SOURCES = ./VertexTypesTest.cpp
 vertex_types_test_CPPFLAGS = -Werror -Wall -pedantic \
@@ -419,6 +430,8 @@ all-local: $(integration_tutorial03_vert) $(integration_tutorial03_frag) \
 	cp $(integration_tutorial10_line_frag) $(builddir)/shader.10_line.frag.spv
 
 if COVERAGE_ENABLED
+surface_provider_test_CPPFLAGS += $(COVERAGE_CXXFLAGS)
+surface_provider_test_LDFLAGS += $(COVERAGE_LDFLAGS)
 header_hygiene_test_CPPFLAGS += $(COVERAGE_CXXFLAGS)
 header_hygiene_test_LDFLAGS += $(COVERAGE_LDFLAGS)
 vertex_types_test_CPPFLAGS += $(COVERAGE_CXXFLAGS)
