@@ -28,6 +28,7 @@
 #include "vulkan_graphix/VulkanCommon.h"
 #include "vulkan_graphix/VulkanCommon/Descriptors.h"
 #include "vulkan_graphix/VulkanCommon/Pipeline.h"
+#include "vulkan_graphix/VulkanCore.h"
 #include "vulkan_graphix/VulkanFunctions.h"
 #include "vulkan_graphix/VulkanParameters.h"
 #include "vulkan_graphix/WorldCamera.h"

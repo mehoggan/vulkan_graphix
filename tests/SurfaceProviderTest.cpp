@@ -17,6 +17,7 @@
 
 #include "vulkan_graphix/OperatingSystem.h"
 #include "vulkan_graphix/Tutorial/TutorialBase.h"
+#include "vulkan_graphix/VulkanCore.h"
 #include "vulkan_graphix/XlibSurfaceProvider.h"
 
 namespace {
@@ -58,6 +59,17 @@ public:
   using TutorialBase::setSurfaceProvider;
 
   bool draw() override { return true; }
+  bool childOnWindowSizeChanged() override { return true; }
+  void childClear() override {}
+};
+
+// A host that is not an X11 program: derives from VulkanCore alone and
+// supplies only the two swapchain hooks.
+class CoreOnlyHost : public vulkan_graphix::VulkanCore {
+public:
+  using VulkanCore::getSwapChainExtent;
+  using VulkanCore::setSurfaceProvider;
+
   bool childOnWindowSizeChanged() override { return true; }
   void childClear() override {}
 };
@@ -126,6 +138,30 @@ TEST(SurfaceProviderTest, SurfaceSizeWinsWhenTheSurfaceHasOne) {
 
   EXPECT_EQ(extent.width, 800u);
   EXPECT_EQ(extent.height, 600u);
+}
+
+TEST(SurfaceProviderTest, CoreAloneIsNotReadyAndFallsBackTo640By480) {
+  CoreOnlyHost host;
+  VkSurfaceCapabilitiesKHR capabilities = capabilitiesWithNoFixedSize();
+
+  const VkExtent2D extent = host.getSwapChainExtent(capabilities);
+
+  EXPECT_FALSE(host.swapchainReady());
+  EXPECT_EQ(extent.width, 640u);
+  EXPECT_EQ(extent.height, 480u);
+}
+
+TEST(SurfaceProviderTest, CoreAloneUsesAnInstalledProviderForSize) {
+  CoreOnlyHost host;
+  Calls calls;
+  host.setSurfaceProvider(std::make_unique<FakeSurfaceProvider>(
+      &calls, std::vector<const char*>{}, VkExtent2D{1920, 1080}));
+  VkSurfaceCapabilitiesKHR capabilities = capabilitiesWithNoFixedSize();
+
+  const VkExtent2D extent = host.getSwapChainExtent(capabilities);
+
+  EXPECT_EQ(extent.width, 1920u);
+  EXPECT_EQ(extent.height, 1080u);
 }
 
 TEST(SurfaceProviderTest, XlibProviderNamesTheSurfaceAndXlibExtensions) {
