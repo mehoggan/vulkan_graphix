@@ -3,9 +3,6 @@
 
 #include <vulkan/vulkan.h>
 
-#include <X11/Xlib.h>
-#include <vulkan/vulkan_xlib.h>
-
 namespace vulkan_graphix {
 
 #define VK_EXPORTED_FUNCTION(fun) extern PFN_##fun fun;

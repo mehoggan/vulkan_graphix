@@ -59,7 +59,6 @@ VK_INSTANCE_LEVEL_FUNCTION(vkGetPhysicalDeviceSurfaceCapabilitiesKHR)
 VK_INSTANCE_LEVEL_FUNCTION(vkGetPhysicalDeviceSurfaceFormatsKHR)
 VK_INSTANCE_LEVEL_FUNCTION(vkGetPhysicalDeviceSurfacePresentModesKHR)
 VK_INSTANCE_LEVEL_FUNCTION(vkDestroySurfaceKHR)
-VK_INSTANCE_LEVEL_FUNCTION(vkCreateXlibSurfaceKHR)
 #endif
 
 // Tutorial 04

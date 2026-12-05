@@ -2,6 +2,7 @@
 #include <cstdint>
 
 #include <vulkan/vulkan_core.h>
+#include <vulkan/vulkan_xlib.h>
 
 #include <algorithm>
 #include <cstring>
