@@ -30,6 +30,7 @@ libvulkan_graphix_la_SOURCES = ./Ballistics.cpp \
 														./WorldCamera.cpp \
 															./VulkanCommon.cpp \
 														./VulkanCore.cpp \
+												./HeadlessSurfaceProvider.cpp \
 															./VulkanCommon/Descriptors.cpp \
 															./VulkanCommon/FrameLoop.cpp \
 															./VulkanCommon/Pipeline.cpp \
