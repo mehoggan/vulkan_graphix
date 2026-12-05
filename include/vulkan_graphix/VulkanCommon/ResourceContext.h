@@ -1,7 +1,7 @@
 #ifndef VULKAN_GRAPHIX_VULKANCOMMON_RESOURCECONTEXT_H
 #define VULKAN_GRAPHIX_VULKANCOMMON_RESOURCECONTEXT_H
 
-// Creates the GPU objects a renderer built on TutorialBase needs - device-
+// Creates the GPU objects a renderer built on VulkanCore needs - device-
 // local vertex/index buffers uploaded through a staging copy, host-visible
 // uniform buffers, textures from files or pixels, depth images, render
 // passes, pipelines, descriptor objects - and remembers each one, so a
@@ -19,9 +19,9 @@
 
 #include <vulkan/vulkan.h>
 
-#include "vulkan_graphix/Tutorial/TutorialBase.h"
 #include "vulkan_graphix/VulkanCommon/Descriptors.h"
 #include "vulkan_graphix/VulkanCommon/Pipeline.h"
+#include "vulkan_graphix/VulkanCore.h"
 
 namespace vulkan_graphix::VulkanCommon {
 
@@ -34,7 +34,7 @@ public:
   ResourceContext& operator=(const ResourceContext&) = delete;
 
   // Binds to base's device and graphics queue.
-  bool initialize(const TutorialBase& base);
+  bool initialize(const VulkanCore& base);
   // Waits for the device to go idle, then destroys everything created
   // through this context, newest first. The context can be reused.
   void releaseAll();

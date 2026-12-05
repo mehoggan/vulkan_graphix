@@ -11,7 +11,7 @@ namespace vulkan_graphix::VulkanCommon {
 
 ResourceContext::~ResourceContext() { releaseAll(); }
 
-bool ResourceContext::initialize(const TutorialBase& base) {
+bool ResourceContext::initialize(const VulkanCore& base) {
   releaseAll();
   m_device = base.getVkDevice();
   m_physical_device = base.getVkPhysicalDevice();

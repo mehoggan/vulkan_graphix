@@ -11,7 +11,7 @@ namespace vulkan_graphix::VulkanCommon {
 FrameLoop::~FrameLoop() { destroy(); }
 
 bool FrameLoop::create(
-    const TutorialBase& base,
+    const VulkanCore& base,
     VkRenderPass render_pass,
     VkImageView depth_view,
     std::uint32_t frames_in_flight) {
@@ -263,7 +263,7 @@ FrameLoop::FrameResult FrameLoop::end(const Frame& frame) {
 }
 
 bool FrameLoop::draw(
-    TutorialBase& base,
+    VulkanCore& base,
     const std::vector<VkClearValue>& clear_values,
     const std::function<void(VkCommandBuffer)>& record) {
   Frame frame;
