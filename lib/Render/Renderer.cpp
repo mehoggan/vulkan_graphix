@@ -1,5 +1,5 @@
 #include "vulkan_graphix/Render/Renderer.h"
-#include "vulkan_graphix/Tutorial/TutorialBase.h"
+#include "vulkan_graphix/VulkanCore.h"
 
 #include <algorithm>
 #include <cmath>
@@ -348,7 +348,7 @@ Renderer::Renderer() :
 
 Renderer::~Renderer() { shutdown(); }
 
-Renderer::SwapchainInfo Renderer::swapchainInfo(const TutorialBase& base) {
+Renderer::SwapchainInfo Renderer::swapchainInfo(const VulkanCore& base) {
   const SwapChainParameters& swapchain = base.getSwapchainParameters();
   SwapchainInfo info;
   info.m_swapchain = swapchain.getVkSwapchainKhr();
@@ -361,7 +361,7 @@ Renderer::SwapchainInfo Renderer::swapchainInfo(const TutorialBase& base) {
   return info;
 }
 
-bool Renderer::initialize(const TutorialBase& base) {
+bool Renderer::initialize(const VulkanCore& base) {
   s_instance = this;
   m_device.m_device = base.getVkDevice();
   m_device.m_physical_device = base.getVkPhysicalDevice();
@@ -375,7 +375,7 @@ bool Renderer::initialize(const TutorialBase& base) {
   vg::vkGetPhysicalDeviceFeatures(m_device.m_physical_device, &features);
   m_wireframe_supported = features.fillModeNonSolid == VK_TRUE;
   // Line widths are clamped to the device's range (as OpenGL's
-  // glLineWidth() does); without wideLines (TutorialBase enables it when
+  // glLineWidth() does); without wideLines (VulkanCore enables it when
   // available), only 1.0 is valid.
   if (features.wideLines == VK_TRUE) {
     VkPhysicalDeviceProperties properties;
@@ -474,7 +474,7 @@ void Renderer::releaseSwapchainResources() {
   destroySwapchainResources();
 }
 
-bool Renderer::onSwapchainRecreated(const TutorialBase& base) {
+bool Renderer::onSwapchainRecreated(const VulkanCore& base) {
   vg::vkDeviceWaitIdle(m_device.m_device);
   destroySwapchainResources();
   m_swapchain = swapchainInfo(base);

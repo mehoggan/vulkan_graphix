@@ -1,7 +1,7 @@
 #ifndef VULKAN_GRAPHIX_RENDER_RENDERER_H
 #define VULKAN_GRAPHIX_RENDER_RENDERER_H
 
-// A general-purpose renderer on top of TutorialBase's device/swapchain
+// A general-purpose renderer on top of VulkanCore's device/swapchain
 // bring-up, for any program here that would otherwise hand-roll its own
 // render pass, frame loop, buffers, and textures (vulkan_earth uses it).
 //
@@ -49,7 +49,7 @@
 #include "vulkan_graphix/Render/Vertex.h"
 
 namespace vulkan_graphix {
-class TutorialBase;
+class VulkanCore;
 }
 
 namespace vulkan_graphix::Render {
@@ -226,14 +226,14 @@ public:
 
   // Renders into base's device and swapchain (base must have finished
   // prepareVulkan()).
-  bool initialize(const TutorialBase& base);
+  bool initialize(const VulkanCore& base);
   // Frees everything tied to the old swapchain's images (framebuffers,
-  // depth buffer) - call before the swapchain is rebuilt (TutorialBase::
+  // depth buffer) - call before the swapchain is rebuilt (VulkanCore::
   // childClear()).
   void releaseSwapchainResources();
-  // After base rebuilt its swapchain (TutorialBase::
+  // After base rebuilt its swapchain (VulkanCore::
   // childOnWindowSizeChanged()).
-  bool onSwapchainRecreated(const TutorialBase& base);
+  bool onSwapchainRecreated(const VulkanCore& base);
   void shutdown();
 
   // Both depth variants of description; nullopt if either fails.
@@ -328,7 +328,7 @@ private:
     std::vector<VkImageView> m_views;
   };
 
-  static SwapchainInfo swapchainInfo(const TutorialBase& base);
+  static SwapchainInfo swapchainInfo(const VulkanCore& base);
 
   bool createRenderPass();
   bool createSwapchainResources();

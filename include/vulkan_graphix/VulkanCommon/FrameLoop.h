@@ -1,7 +1,7 @@
 #ifndef VULKAN_GRAPHIX_VULKANCOMMON_FRAMELOOP_H
 #define VULKAN_GRAPHIX_VULKANCOMMON_FRAMELOOP_H
 
-// The acquire -> record -> submit -> present loop over a TutorialBase's
+// The acquire -> record -> submit -> present loop over a VulkanCore's
 // swapchain, with a few frames in flight: per frame a command buffer, an
 // image-available semaphore, and a fence; per swapchain image a
 // framebuffer and a rendering-finished semaphore. begin() hands back a
@@ -13,7 +13,7 @@
 // with a queue-family transfer when the graphics and present queues
 // differ), so the render pass is one made with RenderPassDescription's
 // default color layouts. Create it again after the swapchain changes
-// (TutorialBase::onWindowSizeChanged()).
+// (VulkanCore::onWindowSizeChanged()).
 
 #include <cstdint>
 #include <functional>
@@ -21,7 +21,7 @@
 
 #include <vulkan/vulkan.h>
 
-#include "vulkan_graphix/Tutorial/TutorialBase.h"
+#include "vulkan_graphix/VulkanCore.h"
 
 namespace vulkan_graphix::VulkanCommon {
 
@@ -42,7 +42,7 @@ public:
 
   // depth_view, when not null, is every framebuffer's second attachment.
   bool create(
-      const TutorialBase& base,
+      const VulkanCore& base,
       VkRenderPass render_pass,
       VkImageView depth_view = VK_NULL_HANDLE,
       std::uint32_t frames_in_flight = 3);
@@ -60,7 +60,7 @@ public:
   // is rebuilt through base.onWindowSizeChanged() (which destroys and
   // recreates this loop). False when anything fails.
   bool draw(
-      TutorialBase& base,
+      VulkanCore& base,
       const std::vector<VkClearValue>& clear_values,
       const std::function<void(VkCommandBuffer)>& record);
 

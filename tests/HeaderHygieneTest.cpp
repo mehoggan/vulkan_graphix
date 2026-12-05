@@ -10,9 +10,8 @@
 // those names as ordinary identifiers, exactly as a Qt translation unit
 // does (Qt::None-style enumerators, a Status type).
 //
-// TutorialBase.h, VulkanCommon/FrameLoop.h and VulkanCommon/ResourceContext.h
-// are deliberately not listed: they still take a TutorialBase, which is an
-// os::ProjectBase and so X11-bound, until the window-neutral core lands.
+// Tutorial/TutorialBase.h is deliberately not listed: it is an
+// os::ProjectBase and so X11-bound by design.
 
 #include "vulkan_graphix/Camera.h"
 #include "vulkan_graphix/Logging.h"
@@ -27,7 +26,9 @@
 #include "vulkan_graphix/Tools.h"
 #include "vulkan_graphix/VulkanCommon.h"
 #include "vulkan_graphix/VulkanCommon/Descriptors.h"
+#include "vulkan_graphix/VulkanCommon/FrameLoop.h"
 #include "vulkan_graphix/VulkanCommon/Pipeline.h"
+#include "vulkan_graphix/VulkanCommon/ResourceContext.h"
 #include "vulkan_graphix/VulkanCore.h"
 #include "vulkan_graphix/VulkanFunctions.h"
 #include "vulkan_graphix/VulkanParameters.h"
