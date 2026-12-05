@@ -30,7 +30,7 @@
 #include <vulkan/vulkan.h>
 
 #include "vulkan_graphix/Tools.h"
-#include "vulkan_graphix/Tutorial/TutorialBase.h"
+#include "vulkan_graphix/VulkanParameters.h"
 
 namespace vulkan_graphix::VulkanCommon {
 

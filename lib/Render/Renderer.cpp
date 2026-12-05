@@ -1,4 +1,5 @@
 #include "vulkan_graphix/Render/Renderer.h"
+#include "vulkan_graphix/Tutorial/TutorialBase.h"
 
 #include <algorithm>
 #include <cmath>

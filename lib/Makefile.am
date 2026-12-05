@@ -33,7 +33,8 @@ libvulkan_graphix_la_SOURCES = ./Ballistics.cpp \
 															./VulkanCommon/FrameLoop.cpp \
 															./VulkanCommon/Pipeline.cpp \
 															./VulkanCommon/ResourceContext.cpp \
-															./VulkanFunctions.cpp
+															./VulkanFunctions.cpp \
+														./VulkanParameters.cpp
 
 libvulkan_graphix_la_LIBADD = $(VULKAN_LIBS) $(X11_LIBS)
 
