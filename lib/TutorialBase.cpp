@@ -1,12 +1,11 @@
 #include "vulkan_graphix/Tutorial/TutorialBase.h"
 
-#include <X11/Xlib.h>
 #include <vulkan/vulkan_core.h>
-#include <vulkan/vulkan_xlib.h>
 
 #include <algorithm>
 #include <cstdint>
 #include <cstring>
+#include <utility>
 
 #include "vulkan_graphix/VulkanFunctions.h"
 
@@ -15,7 +14,8 @@ namespace vulkan_graphix {
 TutorialBase::TutorialBase() :
     LoggedClass<TutorialBase>(*this),
     m_vulkan_library_handle(),
-    m_enable_vk_debug(true) {}
+    m_enable_vk_debug(true),
+    m_default_surface_provider(&m_window_parameters) {}
 
 TutorialBase::~TutorialBase() {
   // vkDeviceWaitIdle/vkDestroyImageView/vkDestroyDevice/vkDestroyInstance
@@ -115,7 +115,27 @@ TutorialBase::~TutorialBase() {
 
 bool TutorialBase::prepareVulkan(os::WindowParameters parameters) {
   m_window_parameters = parameters;
+  m_surface_provider.reset();
+  return bringUpVulkan();
+}
 
+bool TutorialBase::prepareVulkan(std::unique_ptr<SurfaceProvider> provider) {
+  setSurfaceProvider(std::move(provider));
+  return bringUpVulkan();
+}
+
+void TutorialBase::setSurfaceProvider(
+    std::unique_ptr<SurfaceProvider> provider) {
+  m_surface_provider = std::move(provider);
+}
+
+SurfaceProvider& TutorialBase::surfaceProvider() {
+  return m_surface_provider
+      ? *m_surface_provider
+      : static_cast<SurfaceProvider&>(m_default_surface_provider);
+}
+
+bool TutorialBase::bringUpVulkan() {
   Logging::info(LOG_TAG, "loadVulkanLibrary()");
   if (!loadVulkanLibrary()) {
     return false;
@@ -264,8 +284,8 @@ bool TutorialBase::createInstance() {
     return false;
   }
 
-  std::vector<const char*> extensions = {
-      VK_KHR_SURFACE_EXTENSION_NAME, VK_KHR_XLIB_SURFACE_EXTENSION_NAME};
+  std::vector<const char*> extensions =
+      surfaceProvider().requiredInstanceExtensions();
 
   if (m_enable_vk_debug.load()) {
     Logging::info(
@@ -336,17 +356,9 @@ bool TutorialBase::loadInstanceLevelEntryPoints() {
 }
 
 bool TutorialBase::createPresentationSurface() {
-  VkXlibSurfaceCreateInfoKHR surface_create_info = {
-      .sType = VK_STRUCTURE_TYPE_XLIB_SURFACE_CREATE_INFO_KHR,
-      .pNext = nullptr,
-      .flags = 0,
-      .dpy = m_window_parameters.getDisplayPtr(),
-      .window = m_window_parameters.getWindowHandle()};
-  if (vkCreateXlibSurfaceKHR(
+  if (surfaceProvider().createSurface(
           m_vulkan_common_parameters.getVkInstance(),
-          &surface_create_info,
-          nullptr,
-          &m_vulkan_common_parameters.getVkSurfaceKhr()) == VK_SUCCESS) {
+          &m_vulkan_common_parameters.getVkSurfaceKhr())) {
     return true;
   }
 
@@ -928,10 +940,14 @@ VkExtent2D TutorialBase::getSwapChainExtent(
     VkSurfaceCapabilitiesKHR& surface_capabilities) {
   // Special value of surface extent is width == height == -1
   // If this is so we define the size by ourselves but it must fit within
-  // defined confines
+  // defined confines: the window system's own idea of the drawable's size
+  // when it has one, else 640x480
   if (static_cast<std::int32_t>(surface_capabilities.currentExtent.width) ==
       -1) {
-    VkExtent2D swap_chain_extent = {.width = 640, .height = 480};
+    VkExtent2D swap_chain_extent = surfaceProvider().drawableExtent();
+    if (swap_chain_extent.width == 0 || swap_chain_extent.height == 0) {
+      swap_chain_extent = {.width = 640, .height = 480};
+    }
     if (swap_chain_extent.width < surface_capabilities.minImageExtent.width) {
       swap_chain_extent.width = surface_capabilities.minImageExtent.width;
     }

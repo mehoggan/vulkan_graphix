@@ -23,6 +23,7 @@
 #include "vulkan_graphix/Render/Renderer.h"
 #include "vulkan_graphix/Render/Texture.h"
 #include "vulkan_graphix/Render/Vertex.h"
+#include "vulkan_graphix/SurfaceProvider.h"
 #include "vulkan_graphix/Tools.h"
 #include "vulkan_graphix/VulkanCommon.h"
 #include "vulkan_graphix/VulkanCommon/Descriptors.h"
