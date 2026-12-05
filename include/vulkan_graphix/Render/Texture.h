@@ -5,7 +5,7 @@
 
 #include <cstdint>
 
-#include "vulkan_graphix/Tutorial/TutorialBase.h"
+#include "vulkan_graphix/VulkanParameters.h"
 
 namespace vulkan_graphix::Render {
 

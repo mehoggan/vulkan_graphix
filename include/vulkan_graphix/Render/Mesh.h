@@ -10,7 +10,7 @@
 
 #include "vulkan_graphix/Math/MathTypes.hpp"
 #include "vulkan_graphix/Render/Vertex.h"
-#include "vulkan_graphix/Tutorial/TutorialBase.h"
+#include "vulkan_graphix/VulkanParameters.h"
 
 namespace vulkan_graphix::Render {
 
