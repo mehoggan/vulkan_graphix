@@ -16,6 +16,7 @@
 #include "vulkan_graphix/Camera.h"
 #include "vulkan_graphix/HeadlessSurfaceProvider.h"
 #include "vulkan_graphix/Logging.h"
+#include "vulkan_graphix/MapCamera.h"
 #include "vulkan_graphix/Math/MathTypes.hpp"
 #include "vulkan_graphix/OrbitCamera.h"
 #include "vulkan_graphix/Render/Font.h"
