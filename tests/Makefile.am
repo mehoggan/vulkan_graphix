@@ -1,5 +1,5 @@
 if HAVE_GTEST
-TESTS = vertex_types_test math_test tools_test game_logic_test camera_test geometry_test \
+TESTS = header_hygiene_test vertex_types_test math_test tools_test game_logic_test camera_test geometry_test \
 		operating_system_test logging_test logger_helpers_test \
 		tutorial_base_helpers_test tutorial_base_fault_injection_test \
 		tutorial_base_fault_injection_swapchain_test \
@@ -21,6 +21,15 @@ TESTS = vertex_types_test math_test tools_test game_logic_test camera_test geome
 		tutorial10_integration_test \
 		vulkan_common_integration_test
 check_PROGRAMS = $(TESTS)
+
+# Compile-time guard: the window-neutral public headers must not include X11
+# (see HeaderHygieneTest.cpp). Header-only, so it links no library.
+header_hygiene_test_SOURCES = ./HeaderHygieneTest.cpp
+header_hygiene_test_CPPFLAGS = -Werror -Wall -pedantic \
+		-I$(abs_top_srcdir)/include $(GTEST_CFLAGS) $(GLM_CFLAGS) \
+		$(VULKAN_CFLAGS)
+header_hygiene_test_LDADD = $(GTEST_LIBS)
+header_hygiene_test_LDFLAGS = -pthread
 
 vertex_types_test_SOURCES = ./VertexTypesTest.cpp
 vertex_types_test_CPPFLAGS = -Werror -Wall -pedantic \
@@ -410,6 +419,8 @@ all-local: $(integration_tutorial03_vert) $(integration_tutorial03_frag) \
 	cp $(integration_tutorial10_line_frag) $(builddir)/shader.10_line.frag.spv
 
 if COVERAGE_ENABLED
+header_hygiene_test_CPPFLAGS += $(COVERAGE_CXXFLAGS)
+header_hygiene_test_LDFLAGS += $(COVERAGE_LDFLAGS)
 vertex_types_test_CPPFLAGS += $(COVERAGE_CXXFLAGS)
 vertex_types_test_LDFLAGS += $(COVERAGE_LDFLAGS)
 math_test_CPPFLAGS += $(COVERAGE_CXXFLAGS)
