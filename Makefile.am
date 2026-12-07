@@ -12,7 +12,6 @@ EXTRA_DIST = vulkan_graphix.pc.in include packaging
 
 install-data-local: install-headers
 
-.PHONY: install-headers
 install-headers:
 	$(MKDIR_P) '$(DESTDIR)$(includedir)'
 	rm -rf '$(DESTDIR)$(includedir)/vulkan_graphix'
