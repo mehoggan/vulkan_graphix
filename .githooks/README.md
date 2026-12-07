@@ -17,10 +17,12 @@ compiler flags:
    header you happen to include doesn't block you)
 5. `clang-format` - every staged `.cpp`/`.h`/`.hpp` in `bin/`,
    `include/`, `lib/`, `tests/`, or `vulkan_earth/` (vendored
-   `STBImage.h`/`STBTrueType.h` excepted) must already match
-   `.clang-format`. It checks the staged content itself, so re-stage
-   after fixing; the failure message prints the exact
-   `clang-format -i ... && git add ...` command to run
+   `STBImage.h`/`STBTrueType.h` excepted) is formatted with
+   `.clang-format` and re-staged, so the commit holds formatted code. A
+   file that is only partly staged is not rewritten, because re-staging
+   it would sweep in its unstaged edits: it is checked instead, and the
+   failure message prints the `clang-format -i ... && git add ...`
+   command to run
 
 The naming/length check needs a `compile_commands.json` to know the
 real include paths. For an out-of-tree build (CLAUDE.md's
