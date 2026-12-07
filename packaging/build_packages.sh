@@ -54,9 +54,12 @@ rm -rf "$work"
 mkdir -p "$work"
 
 autoreconf -fi
-# configure also checks for what the game and the tests need. Only the
-# library is built here, so give those checks values and skip them.
+# configure also checks for what the game needs, and for glm through a
+# glm.pc that Rocky Linux's glm-devel does not ship. glm is header-only in
+# the default include path, so give those checks values and skip them; only
+# the library is built here.
 (cd "$work" && "$root/configure" --prefix=/usr --libdir="$libdir" \
+  GLM_CFLAGS=-I/usr/include GLM_LIBS=-lm \
   VULKAN_EARTH_SDL_CFLAGS=-DUNUSED VULKAN_EARTH_SDL_LIBS=-lm \
   VULKAN_EARTH_XRANDR_CFLAGS=-DUNUSED VULKAN_EARTH_XRANDR_LIBS=-lm \
   >configure.log 2>&1) || { cat "$work/configure.log"; exit 1; }
