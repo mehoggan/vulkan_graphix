@@ -3,6 +3,23 @@ ACLOCAL_AMFLAGS = -I m4
 CLEANFILES = *.o
 CLEANDIRS = deps/ .lib/
 
+# The library's public headers and its pkg-config file. `make install` at
+# the top also installs the tutorials and the game; packaging installs just
+# the library (`make -C lib install`) plus these two rules.
+pkgconfigdir = $(libdir)/pkgconfig
+pkgconfig_DATA = vulkan_graphix.pc
+EXTRA_DIST = vulkan_graphix.pc.in include packaging
+
+install-data-local: install-headers
+
+install-headers:
+	$(MKDIR_P) '$(DESTDIR)$(includedir)'
+	rm -rf '$(DESTDIR)$(includedir)/vulkan_graphix'
+	cp -R '$(srcdir)/include/vulkan_graphix' '$(DESTDIR)$(includedir)/'
+
+uninstall-local:
+	rm -rf '$(DESTDIR)$(includedir)/vulkan_graphix'
+
 # Code coverage: configure with --enable-coverage first (see README.md).
 # Filtered to this project's own lib/ implementation, include/vulkan_graphix/
 # headers, and the bin/NN_*/TutorialNN.{cpp,h} sources tests/ compiles in

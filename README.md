@@ -80,6 +80,21 @@ xvfb-run -a -s "-screen 0 1280x1024x24" make check
 Without a `DISPLAY` the Vulkan tests skip themselves but still count as
 passed, so CI also fails if any test case reports `[  SKIPPED ]`.
 
+### Packages
+
+After the tests pass, CI builds versioned packages of the library (not the
+tutorials or the game) and installs them to check they work:
+
+| Package | Contents |
+|---|---|
+| `libvulkan-graphix` | the shared library |
+| `libvulkan-graphix-dev` (`-devel` on rpm) | headers, development link, `pkg-config` file |
+
+`.deb` is built on Ubuntu 24.04 and `.rpm` on Rocky Linux 9. Pushing a tag
+`vX.Y.Z` (it must match `AC_INIT` in `configure.ac`) publishes them as a
+GitHub release. The development package depends on gtest because
+`Logging.h` includes `gtest/gtest_prod.h`.
+
 ### Code Coverage
 
 `tests/MathTest.cpp`/`tests/VertexTypesTest.cpp` exercise the header-only

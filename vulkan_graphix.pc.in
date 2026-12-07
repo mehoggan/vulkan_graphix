@@ -1,0 +1,13 @@
+prefix=@prefix@
+exec_prefix=@exec_prefix@
+libdir=@libdir@
+includedir=@includedir@
+
+Name: vulkan_graphix
+Description: Vulkan renderer: device and swapchain bring-up, resources, text, cameras
+Version: @VERSION@
+# glm is header-only and installs to the default include path, but not
+# every distribution ships a glm.pc, so it is not listed here.
+Requires: vulkan x11 gtest
+Libs: -L${libdir} -lvulkan_graphix
+Cflags: -I${includedir}
