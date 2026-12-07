@@ -184,3 +184,5 @@ vulkan_earth/src/Projectiles/
 vulkan_earth/src/Rhinoxx_Tank/
 vulkan_earth/src/Sounds/
 vulkan_earth/src/Predator/*.ogl
+build-package-*/
+packages/

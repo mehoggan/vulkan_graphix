@@ -103,6 +103,7 @@ AC_CONFIG_SRCDIR([bin/01_device_initialization/main.cpp])
 
 AC_CONFIG_FILES([
   Makefile
+  vulkan_graphix.pc
   lib/Makefile
   bin/Makefile
   bin/01_device_initialization/Makefile
