@@ -16,8 +16,9 @@
 #   4. naming/length    - the project's .clang-tidy readability-identifier-
 #                          naming / readability-identifier-length rules
 #   5. clang-format     - staged C++ in bin/, include/, lib/, tests/, and
-#                          vulkan_earth/ must match .clang-format exactly
-#                          (checked against the staged blob itself)
+#                          vulkan_earth/ is formatted with .clang-format and
+#                          re-staged (a partly staged file is checked, not
+#                          rewritten)
 #
 # Runs against four areas independently - vulkan_earth (src/ plus its
 # headers in include/vulkan_earth/), lib/, bin/
@@ -322,12 +323,14 @@ check_area bin bin "" \
 
 check_include_area
 
-# --- clang-format: staged C++ must already match .clang-format ---------
+# --- clang-format: staged C++ is formatted automatically ---------------
 # Covers every C++ area, tests/ included (unlike the per-area checks
-# above). Formats the staged (index) blob via `git show :path`, not the
-# working-tree file, so a file that's formatted on disk but staged
-# unformatted still fails. The vendored STB headers aren't ours to
-# format.
+# above). A staged file with no unstaged edits is rewritten in place and
+# re-staged, so the commit holds formatted code. A file with both staged
+# and unstaged edits (a partial `git add -p`) is never rewritten, since
+# re-staging it would sweep the unstaged hunks into the commit: it is
+# checked instead, and fails with the command to run. The vendored STB
+# headers aren't ours to format.
 check_format() {
     local staged=() unformatted=() f
     mapfile -t staged < <(git diff --cached --name-only --diff-filter=ACMR \
@@ -338,20 +341,26 @@ check_format() {
         return 0
     fi
     if ! command -v clang-format >/dev/null 2>&1; then
-        echo "pre-commit [format]: clang-format not found, skipping formatting check" >&2
+        echo "pre-commit [format]: clang-format not found, skipping formatting" >&2
         return 0
     fi
 
-    echo "pre-commit [format]: checking formatting (clang-format)..." >&2
+    echo "pre-commit [format]: formatting staged files (clang-format)..." >&2
     for f in "${staged[@]}"; do
-        if ! git show ":$f" | clang-format --style=file \
+        if git diff --quiet -- "$f"; then
+            if ! clang-format --style=file -i "$f"; then
+                unformatted+=("$f")
+                continue
+            fi
+            git add -- "$f"
+        elif ! git show ":$f" | clang-format --style=file \
                 --assume-filename="$REPO_ROOT/$f" --dry-run --Werror \
                 >/dev/null 2>&1; then
             unformatted+=("$f")
         fi
     done
     if [ "${#unformatted[@]}" -gt 0 ]; then
-        echo "pre-commit [format]: NOT CLANG-FORMATTED (fix with the command below, then re-stage):" >&2
+        echo "pre-commit [format]: NOT FORMATTED (partly staged, so left alone; format, then re-stage):" >&2
         printf '  %s\n' "${unformatted[@]}" >&2
         echo "  clang-format -i ${unformatted[*]} && git add ${unformatted[*]}" >&2
         echo 1 > /tmp/precommit_fail_marker
